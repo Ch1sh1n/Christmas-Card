@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>きみへのクリスマスカード</title>
+<style>
+:root{--bg:#14213d;--paper:#fff6f3;--ink:#3b1f2b;--rose:#b8324f;--gold:#ffd27a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--paper);font-family:"Hiragino Mincho ProN","Yu Mincho",serif;text-align:center;line-height:1.9}
+main{width:100%;max-width:380px}
+[hidden]{display:none!important}
+h1{font-size:1.5rem;font-weight:600}
+label{display:block;text-align:left;margin:14px 0 4px}
+input,textarea,button{width:100%;font:inherit;font-size:1rem;border-radius:8px;border:0;padding:12px}
+button{background:var(--rose);color:#fff;margin-top:16px;cursor:pointer}
+#lights{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0}
+#lights button{font-size:2rem;background:none;color:#66728f;margin:0}
+#lights button.on{color:var(--gold);text-shadow:0 0 18px var(--gold)}
+#letter{background:var(--paper);color:var(--ink);border-radius:6px 6px 60px 6px;padding:32px 24px}
+#msg{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+#from{text-align:right}
+#url{margin-top:12px;font-size:.8rem}
+</style>
+</head>
+<body>
+<main>
+<form id="make">
+  <h1>彼女へのカードを作る</h1>
+  <label for="t">彼女の呼び名</label><input id="t" required maxlength="20">
+  <label for="f">あなたの名前</label><input id="f" required maxlength="20">
+  <label for="m">メッセージ</label>
+  <textarea id="m" rows="5" maxlength="200">今年も隣にいてくれてありがとう。
+来年のクリスマスも、一緒に過ごそうね。
+大好きだよ。</textarea>
+  <button>リンクを作る</button>
+  <div id="result" hidden>
+    <input id="url" readonly aria-label="カードのリンク">
+    <button type="button" id="copy">リンクをコピー</button>
+  </div>
+</form>
+
+<section id="card" hidden>
+  <h1 id="hello"></h1>
+  <p id="guide">星を3つ、ぜんぶ灯してね</p>
+  <div id="lights">
+    <button aria-label="星1">★</button><button aria-label="星2">★</button><button aria-label="星3">★</button>
+  </div>
+  <div id="letter" hidden>
+    <h1>メリークリスマス</h1>
+    <p id="msg"></p>
+    <p id="from"></p>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const p=new URLSearchParams(location.hash.slice(1));
+if(p.get('t')){
+  $('make').hidden=true; $('card').hidden=false;
+  $('hello').textContent=p.get('t')+'へ';
+  $('msg').textContent=p.get('m')||'';
+  $('from').textContent=(p.get('f')||'')+'より';
+  const stars=[...document.querySelectorAll('#lights button')];
+  stars.forEach(s=>s.onclick=()=>{
+    s.classList.add('on');
+    if(stars.every(x=>x.classList.contains('on'))){$('letter').hidden=false;$('guide').textContent='きみに手紙が届いたよ';}
+  });
+}
+$('make').onsubmit=e=>{
+  e.preventDefault();
+  const q=new URLSearchParams({t:$('t').value,f:$('f').value,m:$('m').value});
+  $('url').value=location.href.split('#')[0]+'#'+q;
+  $('result').hidden=false;
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('url').value);$('copy').textContent='コピーしました';}
+  catch{$('url').select();$('copy').textContent='選択したリンクを長押しでコピー';}
+};
+addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
