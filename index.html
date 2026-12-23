@@ -59,15 +59,15 @@ function pack(s){let b='';for(let i=0;i<s.length;i++){const n=s.charCodeAt(i);b+
 function unpack(h){try{const b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));let s='';for(let i=0;i+1<b.length;i+=2)s+=String.fromCharCode(b.charCodeAt(i)<<8|b.charCodeAt(i+1));return s}catch{return ''}}
 const [to,from,...rest]=unpack(location.hash.slice(1)).split('\n'),isCard=!!to&&from!==undefined;
 // ネタバレ文はHTMLに書かず、開いた瞬間にJSで入れる（LINEプレビュー対策）
-const DEFAULT_MSG='今年も隣にいてくれてありがとう。\n来年のクリスマスも一緒に過ごそうね。\n大好きだよ 💕';
+const DEFAULT_MSG='今年も一緒にいてくれてありがとう。\n来年のクリスマスも一緒に過ごそうね。 ⭐';
 $('m').defaultValue=DEFAULT_MSG;$('m').value=DEFAULT_MSG;
-$('makeTitle').textContent='彼女へのサプライズを作る 🎁';
+$('makeTitle').textContent='相手へのサプライズを作る 🎁';
 $('makeBtn').textContent='サプライズを作る ✨';
-$('t').placeholder='彼女の呼び名';$('f').placeholder='あなたの名前';
+$('t').placeholder='相手の呼び名';$('f').placeholder='あなたの名前';
 $('guide').textContent='ボタンを5回タップしてツリーを灯してね';
 $('light').textContent='⭐ 灯す 0/5';
 $('letterTitle').textContent='Merry Christmas 💝';
-document.title=isCard?'きみへのクリスマスサプライズ 🎄':'彼女へのサプライズを作る 🎁';
+document.title=isCard?'きみへのクリスマスサプライズ 🎄':'相手へのサプライズを作る 🎁';
 const message=rest.join('\n')||$('m').defaultValue;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W,H,level=0,done=false,parts=[];
